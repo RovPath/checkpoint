@@ -1,0 +1,9 @@
+:root{
+  --canvas:#fff;--surface:#f2f2f0;--ink:#111;--ink-mute:#4d4d4d;--hairline:#ddd;--band:#111;
+  --accent:#e6482e;--accent-hover:#c93a22;--accent-ink:#fff;
+  --game:#472d3c;--game-cream:#cfc6b8;--gold:#f4b41b;--ok:#38d973;
+  --f:"Exo 2",system-ui,sans-serif;--px:"Press Start 2P",monospace;
+  --cut:14px;--wrap:1240px;--pad:clamp(16px,4vw,40px);
+  --fast:120ms;--base:200ms;--ease:cubic-bezier(.2,0,0,1);
+  --tile:48px;
+}

@@ -1,0 +1,13 @@
+.ftr{background:var(--band);color:#cfcfcf;padding:56px 0 28px}
+.ftr__in{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:32px}
+.ftr__brand img{width:168px;height:auto}
+.ftr__brand p{margin-top:10px;font-size:15px}
+.ftr__nav{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ftr__nav b{font:800 italic 14px/1 var(--f);text-transform:uppercase;color:#fff;margin-bottom:6px}
+.ftr__nav a{text-decoration:none}
+.ftr__nav a:hover{color:#fff;text-decoration:underline}
+.ftr__tel{font:900 italic 24px/1 var(--f);color:#fff;text-decoration:none}
+.ftr__contact p{margin-top:10px;font-size:15px}
+.ftr__note{margin-top:40px;padding-top:18px;border-top:1px solid #333;font-size:13px;color:#8f8f8f}
+@media (max-width:900px){.ftr__in{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.ftr__in{grid-template-columns:1fr}}
