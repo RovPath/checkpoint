@@ -11,26 +11,17 @@
 <meta property="og:title" content="Чекпоинт — консоли, геймпады и ретро в Новосибирске">
 <meta property="og:description" content="Новые приставки и восстановленная классика. Возьмите бластер, бомбу или кирку и сломайте сайт.">
 <meta property="og:image" content="og.png">
-<link rel="icon" href="img/mc/pick-diamond.png">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/sections/header.css">
-<link rel="stylesheet" href="css/sections/hero.css">
-<link rel="stylesheet" href="css/sections/hits.css">
-<link rel="stylesheet" href="css/sections/cats.css">
-<link rel="stylesheet" href="css/sections/trade.css">
-<link rel="stylesheet" href="css/sections/deliv.css">
-<link rel="stylesheet" href="css/sections/footer.css">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=5">
 </head>
 <body>
 <header class="hdr">
   <div class="hdr__in wrap">
-    <a class="hdr__logo" href="#" aria-label="Чекпоинт, на главную"><img src="img/logo.svg" width="176" height="38" alt="Чекпоинт"><span>игры и железо</span></a>
+    <a class="hdr__logo" href="#" aria-label="Чекпоинт, на главную"><img src="img/logo.svg" width="213" height="45" alt="Чекпоинт"><span>игры и железо</span></a>
     <nav class="hdr__nav" aria-label="Каталог">
       <a href="#hits">Консоли</a><a href="#hits">Геймпады</a><a href="#hits">Портативные</a><a href="#hits">Ретро</a><a href="#hits">Аксессуары</a>
     </nav>
-    <form class="hdr__search" role="search" action="#"><label class="sr" for="q">Поиск</label><input id="q" type="search" placeholder="Найти приставку или геймпад"></form>
+    <form class="hdr__search" role="search" action="#"><label class="sr" for="q">Поиск</label><input id="q" type="search" placeholder="Поиск"></form>
     <button class="hdr__chest" type="button" data-arsenal aria-haspopup="dialog"><img class="px" src="img/ars/blaster-2x.png" width="36" height="36" alt=""><span>Арсенал</span></button>
     <a class="hdr__cart" href="#" aria-label="Корзина, товаров: 0"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.3"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><b data-cart>0</b></a>
   </div>
@@ -137,8 +128,15 @@
         <button class="btn" type="submit">Узнать цену</button>
         <p class="form__ok" role="status" hidden>Заявка ушла. Перезвоним с&nbsp;оценкой.</p>
       </form>
+      <div class="msg">
+        <p>Или пришлите фото в&nbsp;мессенджер, оценим там же:</p>
+        <div class="msg__row">
+          <a class="msg__btn" href="https://t.me/+79000000000" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="img/icons/telegram.svg" width="24" height="24" alt="">Telegram</a>
+          <a class="msg__btn" href="https://max.ru/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="img/icons/max.webp" width="24" height="24" alt="">MAX</a>
+        </div>
+      </div>
     </div>
-    <div class="trade__img dots" aria-hidden="true">
+    <div class="trade__img dots">
       <img loading="lazy" decoding="async" src="img/p/gameboy-960.webp" srcset="img/p/gameboy-480.webp 480w, img/p/gameboy-960.webp 960w" sizes="(min-width:1024px) 480px, 80vw" width="960" height="656" alt="">
     </div>
   </div>
@@ -153,7 +151,7 @@
 </section>
 <footer class="ftr">
   <div class="wrap ftr__in">
-    <div class="ftr__brand"><img loading="lazy" decoding="async" src="img/logo-w.svg" width="176" height="38" alt="Чекпоинт"><p>Игры и&nbsp;железо. Новосибирск.</p></div>
+    <div class="ftr__brand"><img loading="lazy" decoding="async" src="img/logo-w.svg" width="213" height="45" alt="Чекпоинт"><p>Игры и&nbsp;железо. Новосибирск.</p></div>
     <nav class="ftr__nav" aria-label="Каталог"><b>Каталог</b><a href="#hits">Консоли</a><a href="#hits">Геймпады</a><a href="#hits">Портативные</a><a href="#hits">Ретро</a></nav>
     <nav class="ftr__nav" aria-label="Покупателям"><b>Покупателям</b><a href="#delivery">Доставка и&nbsp;оплата</a><a href="#trade">Обмен приставок</a><a href="#">Политика</a><a href="#">Оферта</a></nav>
     <div class="ftr__contact"><a class="ftr__tel" href="tel:+79000000000">+7 900 000-00-00</a><p>ул.&nbsp;Примерная, 1, Новосибирск<br>Ежедневно 10:00–21:00</p></div>
@@ -185,7 +183,7 @@
   <p>Промокод на&nbsp;минус 10&nbsp;% к&nbsp;заказу. Сохраняйтесь чаще.</p>
   <div class="loot__acts"><button class="btn" type="button" data-copy><span>Скопировать</span></button><button class="btn btn--line" type="button" data-close><span>Ломать дальше</span></button></div>
 </dialog>
-<script src="js/shop.js?v=4" defer></script>
-<script src="js/arsenal-boot.js?v=4" data-ver="?v=4" defer></script>
+<script src="js/shop.js?v=5" defer></script>
+<script src="js/arsenal-boot.js?v=5" data-ver="?v=5" defer></script>
 </body>
 </html>

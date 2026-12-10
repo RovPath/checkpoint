@@ -1,6 +1,6 @@
 (function () {
   var A = window.Arsenal, C = A.PAL;
-  var img = A.image(A.img('ars/hole-2x.png')), LIFE = 3.4, live = [];
+  var img = A.image(A.img('ars/hole.png')), LIFE = 3.4, live = [];
   var RIM = [C.white, C.gold, C.orange, C.red, C.gold, C.orange];
   function radius() { return Math.max(240, Math.min(600, innerWidth * .42)); }
   A.on('repair', function () { live = []; });
@@ -75,6 +75,6 @@
         }
       });
     },
-    draw: function (c) { A.drawHeld(c, img, 34); }
+    draw: function (c) { A.drawHeld(c, img, 32); }
   });
 })();

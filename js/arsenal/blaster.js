@@ -2,7 +2,7 @@
   var A = window.Arsenal, C = A.PAL;
   var gun = A.image(A.img('ars/blaster-2x.png'));
   var HOT = [C.white, C.gold, C.orange, C.red, C.dark];
-  var firing = false, prev = null, prevDoc = null, tracks = new Map(), hot = [], trail = [], seams = [], burning = 0, MAXH = 40;
+  var firing = false, prev = null, prevDoc = null, tracks = new Map(), hot = [], trail = [], seams = [], burning = 0, MAXH = 24;
 
   // ---------- burning: holes through the object under the beam ----------
   function mask(p) {
@@ -17,14 +17,17 @@
     var R = p.el.getBoundingClientRect(), lx = vx - R.left, ly = vy - R.top;
     if (!p.holes) p.holes = [];
     var h = p.holes[p.holes.length - 1], cap = Math.max(10, Math.min(64, Math.min(R.width, R.height) * .5));
-    if (h && Math.hypot(h[0] - lx, h[1] - ly) < 7) h[2] = Math.min(cap, h[2] + dt * 34);
-    else {
+    var now = performance.now();
+    if (h && Math.hypot(h[0] - lx, h[1] - ly) < 9) {
+      h[2] = Math.min(cap, h[2] + dt * 34);
+      if (now - (p.maskT || 0) < 60) { burning = 1; return; }
+    } else {
       if (p.holes.length >= MAXH) { crumble(p, R); return; }
       h = [lx, ly, 5]; p.holes.push(h);
       hot.push({ p: p, h: h, ox: R.left + scrollX, oy: R.top + scrollY, t: 0 });
     }
     hot.forEach(function (o) { if (o.h === h) o.t = 0; });
-    mask(p); A.touch(p); burning = 1;
+    p.maskT = now; mask(p); A.touch(p); burning = 1;
     var area = 0; p.holes.forEach(function (q) { area += q[2] * q[2] * 3.14; });
     if (area > R.width * R.height * .55) crumble(p, R);
   }
@@ -89,9 +92,9 @@
     if (Math.hypot(tr.b[0] - tr.a[0], tr.b[1] - tr.a[1]) >= Math.max(10, Math.min(R.width, R.height) * .4)) slice(p, tr.a, tr.b, R);
   }
   function sweep(ax, ay, bx, by) {
-    var d = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(d / 8)), seen = new Set();
+    var d = Math.hypot(bx - ax, by - ay), n = Math.min(24, Math.max(1, Math.ceil(d / 14))), seen = new Set();
     for (var i = 0; i <= n; i++) {
-      var x = ax + (bx - ax) * i / n, y = ay + (by - ay) * i / n, p = A.pieceAt(x, y);
+      var x = ax + (bx - ax) * i / n, y = ay + (by - ay) * i / n, p = A.pieceAt(x, y, true);
       if (!p || !A.still0(p)) continue;
       seen.add(p);
       var tr = tracks.get(p); if (!tr) { tr = { a: [x, y] }; tracks.set(p, tr); }
@@ -124,15 +127,8 @@
       var x = A.p.x, y = A.p.y, dx = x + scrollX, dy = y + scrollY;
       sweep(prev[0], prev[1], x, y);
       burning = 0;
-      var p = A.pieceAt(x, y);
+      var p = A.pieceAt(x, y, true);
       if (p && (p.clone || A.still0(p) || p.holes)) burnAt(p, x, y, dt);
-      else if (!p && prevDoc && Math.hypot(dx - prevDoc[0], dy - prevDoc[1]) > 1) {
-        var a = prevDoc;
-        A.decals.draw(dx, dy, Math.hypot(dx - a[0], dy - a[1]) + 6, function (c) {
-          c.lineCap = 'square'; c.strokeStyle = 'rgba(17,17,17,.82)'; c.lineWidth = 4;
-          c.beginPath(); c.moveTo(Math.round(a[0]), Math.round(a[1])); c.lineTo(Math.round(dx), Math.round(dy)); c.stroke();
-        });
-      }
       trail.push({ x: dx, y: dy, t: 0 });
       prev = [x, y]; prevDoc = [dx, dy];
       for (i = 0; i < 2; i++) {

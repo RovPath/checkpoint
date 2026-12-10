@@ -25,3 +25,4 @@ p{margin:0}
 .sec__head p{max-width:420px;color:var(--ink-mute)}
 .dots{background-image:radial-gradient(currentColor 1.4px,transparent 1.6px);background-size:9px 9px}
 body>section,body>footer{position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

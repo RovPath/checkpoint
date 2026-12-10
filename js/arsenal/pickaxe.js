@@ -157,7 +157,7 @@
         c.imageSmoothingEnabled = false;
         dig.area.forEach(function (w) { c.drawImage(crackImg, st * 24, 0, 24, 24, w.c * T - sx, w.r * T - sy, T, T); });
       }
-      A.drawHeld(c, held[tier().id], 40);
+      A.drawHeld(c, held[tier().id], 32);
     }
   });
 })();

@@ -157,7 +157,7 @@
   };
 
   // ---------- pieces: every object on the page that can be cut, burnt, thrown or swallowed ----------
-  var SKIP = '.ars-ui,dialog,[data-arsenal],script,style,noscript,.sr,.decals,[data-solid],[aria-hidden="true"]:not(svg):not(img)';
+  var SKIP = '.ars-ui,dialog,[data-arsenal],script,style,noscript,.sr,.decals,[data-solid],[aria-hidden="true"]:not(svg):not(img):not(.dots)';
   var LEAF = 'img,svg,input,button,select,textarea,.btn,label,.pc-w';
   var list = null, map = new WeakMap(), touched = new Set(), clones = [];
   function splitWords(el) {
@@ -188,6 +188,7 @@
           if (c.matches(SKIP)) continue;
           var cs = getComputedStyle(c);
           if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          if (c.matches('.dots')) { add(c, r, 'panel'); walk(c); continue; }
           if (c.matches(LEAF) || (ownText(c) && !c.querySelector('div,p,ul,ol,h1,h2,h3,img,button,form'))) { add(c, r, 'leaf'); continue; }
           var bg = cs.backgroundColor, boxed = (bg && bg !== 'rgba(0, 0, 0, 0)') || parseFloat(cs.borderTopWidth) > 0;
           if (boxed && c.offsetWidth * c.offsetHeight < innerWidth * innerHeight * .3 && c.querySelector('img,p,h3,a,button')) add(c, r, 'panel');
@@ -199,11 +200,16 @@
   }
   function add(el, sec, kind) { var p = { el: el, sec: sec, kind: kind, heat: 0, gone: false, x: 0, y: 0, r: 0, s: 1, st: 0, sa: 0 }; list.push(p); map.set(el, p); return p; }
   A.pieces = pieces;
-  A.pieceAt = function (vx, vy) {
+  // object under a point; withPanels: a card or a background block when no smaller object is there
+  A.pieceAt = function (vx, vy, withPanels) {
     pieces();
-    var el = document.elementFromPoint(vx, vy);
-    while (el && el !== document.body) { var p = map.get(el); if (p && p.kind === 'leaf' && !p.gone) return p; el = el.parentElement; }
-    return null;
+    var el = document.elementFromPoint(vx, vy), panel = null;
+    while (el && el !== document.body) {
+      var p = map.get(el);
+      if (p && !p.gone) { if (p.kind === 'leaf') return p; if (withPanels && !panel) panel = p; }
+      el = el.parentElement;
+    }
+    return panel;
   };
   A.center = function (p) { var b = p.el.getBoundingClientRect(); return { x: b.left + b.width / 2 + scrollX - p.x, y: b.top + b.height / 2 + scrollY - p.y, w: b.width, h: b.height }; };
   A.still0 = function (p) { return !p.gone && !p.flying && !p.x && !p.y && !p.r && p.s === 1; };
@@ -311,8 +317,10 @@
   };
 
   // effects drawn on the pixel layer in document coords; fn(lo, dt) returns false when finished
-  var fx = [];
+  var fx = [], tops = [];
   A.fx = function (fn) { fx.push(fn); kick(); };
+  // sprites drawn at full resolution in viewport coords (placed bombs); fn(ctx) returns false when finished
+  A.top = function (fn) { tops.push(fn); kick(); };
 
   // ---------- frame loop: sleeps when nothing moves and no weapon is in hand ----------
   var raf = 0, last = 0, freeze = 0;
@@ -345,8 +353,10 @@
     ctx.imageSmoothingEnabled = false;
     var ox = -(scrollX % PX), oy = -(scrollY % PX);
     ctx.drawImage(loCv, ox, oy, loCv.width * PX, loCv.height * PX);
+    ctx.imageSmoothingEnabled = false;
+    for (i = tops.length - 1; i >= 0; i--) if (tops[i](ctx) === false) tops.splice(i, 1);
     if (t && t.draw && A.p.x > -900) t.draw(ctx);
-    if (t || fx.length || parts.length || bodies.length) raf = requestAnimationFrame(frame);
+    if (t || fx.length || tops.length || parts.length || bodies.length) raf = requestAnimationFrame(frame);
     else raf = 0;
   }
   var swingT = 0;
@@ -381,7 +391,7 @@
   // ---------- repair: everything flies back ----------
   A.repair = function () {
     A.p.down = false; A.emit('pause');
-    bodies.length = 0; parts.length = 0; fx.length = 0;
+    bodies.length = 0; parts.length = 0; fx.length = 0; tops.length = 0;
     clones.forEach(function (q) { q.el.remove(); map.delete(q.el); touched.delete(q); });
     if (list) list = list.filter(function (q) { return !q.clone; });
     clones = [];

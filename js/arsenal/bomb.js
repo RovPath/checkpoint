@@ -1,7 +1,11 @@
 (function () {
   var A = window.Arsenal, C = A.PAL;
-  var img = A.image(A.img('ars/bomb-2x.png')), FUSE = 1.2, live = [];
+  var img = A.image(A.img('ars/bomb.png')), white = document.createElement('canvas'), FUSE = 1.2, live = [];
   var FIRE = [C.white, C.white, C.gold, C.gold, C.orange, C.red, C.dark, C.smoke];
+  img.onload = function () {
+    white.width = white.height = 18; var w = white.getContext('2d'); w.drawImage(img, 0, 0);
+    w.globalCompositeOperation = 'source-atop'; w.fillStyle = '#fffaf0'; w.fillRect(0, 0, 18, 18);
+  };
   function radius() { return Math.max(220, Math.min(540, innerWidth * .38)); }
 
   function boom(b) {
@@ -67,14 +71,16 @@
         if (b.t >= FUSE) { live.splice(live.indexOf(b), 1); boom(b); return false; }
         var k = b.t / FUSE, rate = 3 + k * 14;
         if (Math.floor(b.t * rate) !== b.tick) { b.tick = Math.floor(b.t * rate); A.sfx('fuse'); }
-        var s = 48 + (b.tick % 2 ? 8 : 0) * k, blink = b.tick % 2 && k > .4;
-        c.save(); c.imageSmoothingEnabled = false;
-        if (img.complete) c.drawImage(img, Math.round(b.x - s / 2), Math.round(b.y - s / 2), s, s);
-        if (blink) { c.globalCompositeOperation = 'source-atop'; A.disc(c, b.x, b.y, s / 2, 'rgba(255,250,240,.7)'); }
-        c.restore();
-        A.particle({ x: b.x + s * .22, y: b.y - s * .4, vx: (Math.random() - .5) * 140, vy: -80 - Math.random() * 120, g: 600, ramp: [C.white, C.gold, C.orange, C.red], size: A.PX, life: .3 });
+        A.particle({ x: b.x + 14, y: b.y - 26, vx: (Math.random() - .5) * 140, vy: -80 - Math.random() * 120, g: 600, ramp: [C.white, C.gold, C.orange, C.red], size: A.PX, life: .3 });
+      });
+      // the bomb itself at full resolution, whole-pixel scale: 18 px sprite × 3, × 4 on the last blinks
+      A.top(function (c) {
+        if (b.done) return false;
+        var k = b.t / FUSE, big = b.tick % 2 && k > .45, sc = big ? 4 : 3, s = 18 * sc;
+        var x = Math.round(b.x - scrollX - s / 2), y = Math.round(b.y - scrollY - s / 2);
+        if (img.complete) c.drawImage(big && k > .7 ? white : img, x, y, s, s);
       });
     },
-    draw: function (c) { A.drawHeld(c, img, 32); }
+    draw: function (c) { A.drawHeld(c, img, 36); }
   });
 })();

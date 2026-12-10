@@ -13,3 +13,10 @@
 .trade__img{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1.1;color:var(--accent);background-color:var(--surface)}
 .trade__img img{width:78%;transform:rotate(-8deg);filter:drop-shadow(0 18px 22px rgba(0,0,0,.25))}
 @media (max-width:900px){.trade__in{grid-template-columns:1fr;gap:36px}.trade__img{aspect-ratio:1.6}.trade__img img{width:56%}}
+.msg{margin-top:28px;padding-top:22px;border-top:2px solid var(--ink);max-width:520px}
+.msg p{font-size:15px;color:var(--ink-mute)}
+.msg__row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.msg__btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 14px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font:800 italic 15px/1 var(--f);text-transform:uppercase;transition:background var(--fast),color var(--fast)}
+.msg__btn img{width:24px;height:24px}
+.msg__btn:hover{background:var(--ink);color:#fff}
+.msg__btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
