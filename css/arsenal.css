@@ -85,3 +85,10 @@
   .toast{bottom:150px}
 }
 @media (prefers-reduced-motion:reduce){.hb__up{animation:none}}
+.ars__snd{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 8px;border:0;background:#2b1b25;color:var(--game-cream);font:400 8px/1 var(--px);cursor:pointer;margin-left:auto}
+.ars__snd+.ars__x{margin-left:0}
+.ars__snd[aria-pressed="false"]{opacity:.7}
+.ars__snd:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hb__snd img{width:24px;height:24px}
+.hb__snd[aria-pressed="false"]{opacity:.6}
+@media (hover:none){.ars__keys{display:none}}

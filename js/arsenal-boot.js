@@ -1,6 +1,6 @@
 (function () {
   var me = document.currentScript, base = (me && me.dataset.base) || '', ver = (me && me.dataset.ver) || '', wait;
-  var FILES = ['core', 'pickaxe', 'blaster', 'bomb', 'hole'];
+  var FILES = ['core', 'sfx', 'pickaxe', 'blaster', 'bomb', 'hole'];
   function load() {
     if (wait) return wait;
     wait = new Promise(function (done) {

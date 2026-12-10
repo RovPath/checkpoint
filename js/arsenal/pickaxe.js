@@ -67,7 +67,7 @@
   function canUp() { var n = TIERS[pk.tier + 1]; return !!n && bag[n.cost[0]] >= n.cost[1]; }
   function upgrade() {
     if (!canUp()) return;
-    var n = TIERS[pk.tier + 1]; bag[n.cost[0]] -= n.cost[1]; pk.tier++; A.store();
+    var n = TIERS[pk.tier + 1]; bag[n.cost[0]] -= n.cost[1]; pk.tier++; A.store(); A.sfx('up');
     A.toast(n.name + ': ' + n.areaText + ' за удар');
     if (A.cur === 'pickaxe') A.equip('pickaxe'); else A.paintBar();
   }
@@ -85,7 +85,7 @@
       }
     });
     if (!n) return;
-    A.swing(); if (pk.tier === 3) A.shake(4);
+    A.swing(); A.sfx('break'); if (pk.tier === 3) A.shake(5);
     A.store(); A.paintBar();
     if (got.gold) A.reward('gold');
     if (got.diamond) A.toast('Алмаз! Всего: ' + bag.diamond);
@@ -120,7 +120,7 @@
     costText: function () { var n = TIERS[pk.tier + 1]; return n ? Math.min(bag[n.cost[0]], n.cost[1]) + '/' + n.cost[1] + ' ' + GEN[n.cost[0]] : ''; },
     down: function () {
       var w = aim().w; dig = null;
-      if (!breakable(w)) { var m = blocked(w); if (m) A.say(m, A.p.x, A.p.y - 20); told = true; idle = performance.now(); }
+      if (!breakable(w)) { var m = blocked(w); if (m) A.say(m, A.p.x, A.p.y - 20); A.sfx('deny'); told = true; idle = performance.now(); }
       else { told = false; idle = 0; }
     },
     up: function () { dig = null; },
@@ -139,7 +139,7 @@
         return;
       }
       dig.p += dt / dig.time; dig.sw = (dig.sw || 0) + dt;
-      if (dig.sw > .22) { dig.sw = 0; A.swing(); }
+      if (dig.sw > .22) { dig.sw = 0; A.swing(); A.sfx('hit'); }
       if (dig.p >= 1) { var area = dig.area; dig = null; hit(area); }
     },
     draw: function (c) {
