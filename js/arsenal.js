@@ -21,7 +21,6 @@
 
   A.tool = function (t) { A.tools[t.id] = t; A.order.push(t.id); };
 
-  // ---------- UI shell ----------
   var ui = document.createElement('div'); ui.className = 'ars-ui';
   ui.innerHTML =
     '<canvas class="fx" aria-hidden="true"></canvas>' +
@@ -32,7 +31,6 @@
   document.body.appendChild(ui);
   A.ui = ui;
   var cv = $('canvas', ui), ctx = cv.getContext('2d'), DPR = Math.min(devicePixelRatio || 1, 2);
-  // low-resolution layer: everything drawn here comes out as real pixels (PX css px each)
   var loCv = document.createElement('canvas'), lo = loCv.getContext('2d');
   function size() {
     cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
@@ -95,7 +93,6 @@
     shakeEls.forEach(function (el) { el.animate(k, { duration: 300, easing: 'steps(7)' }); });
   };
 
-  // ---------- equip ----------
   A.equip = function (id) {
     if (!A.tools[id]) return;
     if (A.cur && A.tools[A.cur].off) A.tools[A.cur].off();
@@ -114,7 +111,6 @@
     root.classList.remove('has-tool'); hb.hidden = true; kick();
   };
 
-  // ---------- decals: scorch, scars, ground tiles; document coords, canvases in 512 px bands ----------
   var BAND = 512;
   A.decals = {
     box: (function () { var d = document.createElement('div'); d.className = 'decals'; document.body.appendChild(d); return d; })(),
@@ -143,7 +139,6 @@
       });
     }
   };
-  // burn mark in the site's own halftone: 9 px grid, dots grow towards the centre
   A.halftone = function (x, y, R, k, col) {
     A.decals.draw(x, y, R, function (c) {
       c.fillStyle = col || 'rgba(17,17,17,.88)';
@@ -156,7 +151,6 @@
     });
   };
 
-  // ---------- pieces: every object on the page that can be cut, burnt, thrown or swallowed ----------
   var SKIP = '.ars-ui,dialog,[data-arsenal],script,style,noscript,.sr,.decals,[data-solid],[aria-hidden="true"]:not(svg):not(img):not(.dots)';
   var LEAF = 'img,svg,input,button,select,textarea,.btn,label,.pc-w';
   var list = null, map = new WeakMap(), touched = new Set(), clones = [];
@@ -200,7 +194,6 @@
   }
   function add(el, sec, kind) { var p = { el: el, sec: sec, kind: kind, heat: 0, gone: false, x: 0, y: 0, r: 0, s: 1, st: 0, sa: 0 }; list.push(p); map.set(el, p); return p; }
   A.pieces = pieces;
-  // object under a point; withPanels: a card or a background block when no smaller object is there
   A.pieceAt = function (vx, vy, withPanels) {
     pieces();
     var el = document.elementFromPoint(vx, vy), panel = null;
@@ -214,7 +207,6 @@
   A.center = function (p) { var b = p.el.getBoundingClientRect(); return { x: b.left + b.width / 2 + scrollX - p.x, y: b.top + b.height / 2 + scrollY - p.y, w: b.width, h: b.height }; };
   A.still0 = function (p) { return !p.gone && !p.flying && !p.x && !p.y && !p.r && p.s === 1; };
 
-  // copy of a piece laid exactly over it (for cut halves)
   A.twin = function (p) {
     var el = p.el, cl = el.cloneNode(true), cs = getComputedStyle(el);
     cl.removeAttribute('id'); cl.setAttribute('aria-hidden', 'true'); cl.setAttribute('tabindex', '-1');
@@ -228,7 +220,6 @@
     return q;
   };
 
-  // let a piece leave its box: unclip ancestors, lift above the following sections
   var unclipped = [];
   function lift(p) {
     if (p.lifted) return; p.lifted = true; touched.add(p);
@@ -285,7 +276,6 @@
     }
   }
 
-  // ---------- particles (pixel layer, document coords) ----------
   var parts = [];
   A.particle = function (o) {
     if (A.still || parts.length > 1200) return;
@@ -316,13 +306,10 @@
     return out.length ? out : ['#888'];
   };
 
-  // effects drawn on the pixel layer in document coords; fn(lo, dt) returns false when finished
   var fx = [], tops = [];
   A.fx = function (fn) { fx.push(fn); kick(); };
-  // sprites drawn at full resolution in viewport coords (placed bombs); fn(ctx) returns false when finished
   A.top = function (fn) { tops.push(fn); kick(); };
 
-  // ---------- frame loop: sleeps when nothing moves and no weapon is in hand ----------
   var raf = 0, last = 0, freeze = 0;
   function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   A.kick = kick;
@@ -369,11 +356,9 @@
     c.drawImage(img, 0, 0, size, size); c.restore();
   };
   A.image = function (src) { var i = new Image(); i.src = src; return i; };
-  // filled pixel circle / ring on the pixel layer
   A.disc = function (c, x, y, r, col) { if (r <= 0) return; c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
   A.ring = function (c, x, y, r, w, col) { if (r <= 0) return; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); };
 
-  // ---------- damage, score, reward ----------
   var broken = 0;
   A.damage = function () { resetBtn.hidden = false; };
   A.broke = function (n) {
@@ -388,7 +373,6 @@
     setTimeout(function () { A.p.down = false; A.emit('pause'); A.sfx('reward'); l.showModal(); }, 600);
   };
 
-  // ---------- repair: everything flies back ----------
   A.repair = function () {
     A.p.down = false; A.emit('pause');
     bodies.length = 0; parts.length = 0; fx.length = 0; tops.length = 0;
@@ -415,7 +399,6 @@
   };
   A.reset = function () { A.unequip(); A.repair(); };
 
-  // ---------- input ----------
   function inUi(t) { return t.closest && t.closest('.ars-ui button,dialog,[data-arsenal]'); }
   addEventListener('pointerdown', function (e) {
     A.p.mouse = e.pointerType === 'mouse'; A.p.x = e.clientX; A.p.y = e.clientY;
@@ -455,7 +438,6 @@
     if (e.target.closest('[data-up]')) A.tools.pickaxe.upgrade();
   });
 
-  // ---------- arsenal dialog ----------
   var ars = $('#arsenal'), sel = save.sel || 'blaster';
   A.dlgRender = function () {
     if (!A.tools[sel]) sel = A.order[0];
@@ -545,7 +527,6 @@
     var now = performance.now(); if (now - (lastAt[name] || 0) < SND[name][0]) return; lastAt[name] = now;
     if (!ctx()) return; SND[name][1]();
   };
-  // continuous sounds: beam hum and sizzle; level 0 stops
   A.sfx.loop = function (name, level) {
     var L = loops[name];
     if (!on || !level) { if (L) { L.g.gain.setTargetAtTime(0, ac.currentTime, .03); } return; }
@@ -736,7 +717,6 @@
   var HOT = [C.white, C.gold, C.orange, C.red, C.dark];
   var firing = false, prev = null, prevDoc = null, tracks = new Map(), hot = [], trail = [], seams = [], burning = 0, MAXH = 24;
 
-  // ---------- burning: holes through the object under the beam ----------
   function mask(p) {
     var m = p.holes.map(function (h) {
       return 'radial-gradient(circle at ' + h[0].toFixed(1) + 'px ' + h[1].toFixed(1) + 'px,transparent ' + h[2].toFixed(1) + 'px,#000 ' + (h[2] + .6).toFixed(1) + 'px)';
@@ -770,7 +750,6 @@
     A.sfx('crumble'); A.kill(p);
   }
 
-  // ---------- cutting: the beam crossed an object → two halves ----------
   function slice(p, a, b, R) {
     var w = R.width, h = R.height, ax = a[0] - R.left, ay = a[1] - R.top, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
     if (len < 1) return false;
@@ -909,7 +888,6 @@
     b.done = true;
     var x = b.x, y = b.y, R = radius();
     A.hitstop(70); A.flash(.7); A.shake(16); A.sfx('boom');
-    // fireball: pixel puffs that cool from white to smoke
     var puffs = [];
     for (var i = 0; i < 30; i++) {
       var a = Math.random() * 6.283, v = 60 + Math.random() * 420;
@@ -940,7 +918,6 @@
     A.halftone(x, y, R * .58, 1, 'rgba(230,72,46,.9)'); A.halftone(x, y, R * .4, 1.2, 'rgba(17,17,17,.94)');
     for (i = 0; i < 26; i++) { a = Math.random() * 6.283; v = Math.random() * R * .45;
       A.particle({ x: x + Math.cos(a) * v, y: y + Math.sin(a) * v, vx: 0, vy: -10 - Math.random() * 30, g: 0, ramp: [C.gold, C.orange, C.red, C.dark], size: A.PX, life: 1 + Math.random() * 1.5 }); }
-    // read every box first, then move: one layout pass for the whole blast
     var hits = A.pieces().filter(function (p) { return !p.gone && !p.flying; }).map(function (p) { return { p: p, c: A.center(p) }; });
     hits.forEach(function (h) {
       var dx = h.c.x - x, dy = h.c.y - y, d = Math.hypot(dx, dy) || 1;
@@ -970,7 +947,6 @@
         if (Math.floor(b.t * rate) !== b.tick) { b.tick = Math.floor(b.t * rate); A.sfx('fuse'); }
         A.particle({ x: b.x + 14, y: b.y - 26, vx: (Math.random() - .5) * 140, vy: -80 - Math.random() * 120, g: 600, ramp: [C.white, C.gold, C.orange, C.red], size: A.PX, life: .3 });
       });
-      // the bomb itself at full resolution, whole-pixel scale: 18 px sprite × 3, × 4 on the last blinks
       A.top(function (c) {
         if (b.done) return false;
         var k = b.t / FUSE, big = b.tick % 2 && k > .45, sc = big ? 4 : 3, s = 18 * sc;
@@ -1002,7 +978,6 @@
       A.fx(function (c, dt) {
         h.t += dt; h.spin += dt * (2 + h.t);
         var grow = Math.min(1, h.t / .7), end = Math.max(0, (h.t - (LIFE - .3)) / .3), reach = h.R * grow * (1 - end);
-        // pull in what the edge has reached
         cand.forEach(function (q) {
           if (q.taken || h.t > LIFE - .3) return;
           var dx = q.c.x - h.x, dy = q.c.y - h.y, d0 = Math.hypot(dx, dy);
@@ -1019,7 +994,6 @@
             return false;
           });
         });
-        // the hole: halftone well, black core, spinning pixel rim, matter streaming in
         var core = Math.max(6, Math.min(56, reach * .16)) * (end ? 1 - end : 1);
         for (var r = core * 3.2; r > core * 1.3; r -= 10) {
           var n = Math.max(8, r * 6.283 / 12 | 0);
