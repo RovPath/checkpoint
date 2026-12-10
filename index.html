@@ -164,48 +164,50 @@
 <dialog class="ars" id="arsenal" aria-labelledby="arsT">
   <div class="ars__head">
     <h2 id="arsT">Арсенал</h2>
-    <p>Возьмите инструмент, зажмите кнопку мыши на&nbsp;любом месте сайта</p>
+    <p>Зажмите кнопку мыши на&nbsp;любом месте сайта. Ломайте, копайте глубже, улучшайте кирку</p>
     <button class="ars__x" type="button" data-close aria-label="Закрыть арсенал">×</button>
   </div>
+  <ol class="ars__tiers" data-tiers></ol>
   <div class="ars__body">
-    <ul class="ars__inv" role="listbox" aria-label="Инструменты">
-      <li><button type="button" role="option" data-tool="pick-bronze" aria-selected="false"><img class="px" src="img/mc/pick-bronze.png" width="48" height="48" alt=""><span>Бронзовая</span></button></li>
-      <li><button type="button" role="option" data-tool="pick-iron" aria-selected="false"><img class="px" src="img/mc/pick-iron.png" width="48" height="48" alt=""><span>Железная</span></button></li>
-      <li><button type="button" role="option" data-tool="pick-gold" aria-selected="false"><img class="px" src="img/mc/pick-gold.png" width="48" height="48" alt=""><span>Золотая</span></button></li>
-      <li><button type="button" role="option" data-tool="pick-diamond" aria-selected="true"><img class="px" src="img/mc/pick-diamond.png" width="48" height="48" alt=""><span>Алмазная</span></button></li>
-      <li><button type="button" role="option" data-tool="axe" aria-selected="false"><img class="px" src="img/mc/axe.png" width="48" height="48" alt=""><span>Топор</span></button></li>
-      <li><button type="button" role="option" data-tool="shovel" aria-selected="false"><img class="px" src="img/mc/shovel.png" width="48" height="48" alt=""><span>Лопата</span></button></li>
-      <li><button type="button" role="option" data-tool="sword" aria-selected="false"><img class="px" src="img/mc/sword.png" width="48" height="48" alt=""><span>Меч</span></button></li>
-      <li aria-hidden="true"></li>
-      <li aria-hidden="true"></li>
-      <li aria-hidden="true"></li>
-      <li aria-hidden="true"></li>
-      <li aria-hidden="true"></li>
-    </ul>
-    <div class="ars__card" aria-live="polite">
-      <img class="px" data-big src="img/mc/pick-diamond.png" width="128" height="128" alt="">
-      <h3 data-name>Алмазная кирка</h3>
-      <p data-desc></p>
-      <dl class="ars__stats"><dt>Скорость</dt><dd data-spd></dd><dt>Лучше всего</dt><dd data-best></dd></dl>
-      <button class="ars__take" type="button" data-take>Взять</button>
+    <div class="ars__card">
+      <img class="px" data-big src="img/mc/pk-wood.png" width="128" height="128" alt="">
+      <div>
+        <h3 data-name>Деревянная кирка</h3>
+        <p data-desc></p>
+        <dl class="ars__stats"><dt>Ломает за&nbsp;удар</dt><dd data-area></dd><dt>Копает</dt><dd data-digs></dd></dl>
+      </div>
+    </div>
+    <div class="ars__bag">
+      <h3>Добыто</h3>
+      <ul class="bag" data-bag></ul>
+      <p class="ars__next" data-next></p>
+      <div class="ars__acts"><button class="ars__take" type="button" data-up hidden>Улучшить</button><button class="ars__take ars__take--go" type="button" data-take>Копать</button></div>
     </div>
   </div>
 </dialog>
 <div class="sel" data-sel hidden></div>
 <div class="crack" data-crack hidden></div>
 <div class="hud" data-hud hidden>
-  <img class="px" data-hud-img src="img/mc/pick-diamond.png" width="40" height="40" alt="">
-  <p><span data-hud-name>Алмазная кирка</span><span class="hud__count">Сломано блоков: <b data-count>0</b></span></p>
-  <button type="button" data-fix>Починить сайт</button>
-  <button type="button" data-drop>Убрать</button>
+  <img class="px" data-hud-img src="img/mc/pk-wood.png" width="40" height="40" alt="">
+  <div class="hud__main">
+    <p class="hud__name" data-hud-name>Деревянная кирка</p>
+    <ul class="bag bag--mini" data-hud-bag></ul>
+    <p class="hud__next" data-hud-next></p>
+  </div>
+  <div class="hud__btns">
+    <button type="button" class="hud__up" data-up hidden>Улучшить</button>
+    <button type="button" data-fix>Починить сайт</button>
+    <button type="button" data-drop>Убрать</button>
+  </div>
 </div>
 <p class="say" data-say role="status"></p>
+<p class="toast" data-toast role="status"></p>
 <dialog class="loot" id="loot" aria-labelledby="lootT">
-  <img class="px" src="img/mc/t-gold.png" width="96" height="96" alt="">
+  <img class="px" src="img/mc/t-deep-gold.png" width="96" height="96" alt="">
   <h2 id="lootT">Золото!</h2>
   <p class="loot__code"><b data-code>ЧЕКПОИНТ10</b></p>
   <p>Промокод на&nbsp;минус 10&nbsp;% к&nbsp;заказу. Сохраняйтесь чаще.</p>
-  <div class="loot__acts"><button class="btn" type="button" data-copy>Скопировать</button><button class="btn btn--line" type="button" data-close>Копать дальше</button></div>
+  <div class="loot__acts"><button class="btn" type="button" data-copy><span>Скопировать</span></button><button class="btn btn--line" type="button" data-close><span>Копать дальше</span></button></div>
 </dialog>
 <script src="js/shop.js" defer></script>
 <script src="js/mine.js" defer></script>
