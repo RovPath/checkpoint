@@ -39,7 +39,7 @@
     if (!el) return null;
     if (el.closest('.ars-ui')) return 'ui';
     if (el.closest('body > header')) return 'hdr';
-    return el.closest('body > section, body > footer') ? el : null;
+    return el.closest('body > section, main > section, body > footer') ? el : null;
   }
   function breakable(w) {
     if (w.d === 0) { var s = onSite(w.c, w.r); return !!s && typeof s !== 'string'; }

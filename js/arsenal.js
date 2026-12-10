@@ -88,7 +88,7 @@
   var shakeEls = null;
   A.shake = function (px) {
     if (A.still) return;
-    shakeEls = shakeEls || [].slice.call(document.querySelectorAll('body > section, body > footer, body > header')).concat(A.decals.box);
+    shakeEls = shakeEls || [].slice.call(document.querySelectorAll('body > section, main > section, body > footer, body > header')).concat(A.decals.box);
     var k = [];
     for (var i = 0; i < 6; i++) { var m = px * (1 - i / 6); k.push({ translate: Math.round((Math.random() - .5) * 2 * m) + 'px ' + Math.round((Math.random() - .5) * 2 * m) + 'px' }); }
     k.push({ translate: '0 0' });
@@ -181,8 +181,8 @@
   function pieces() {
     if (list) return list;
     list = [];
-    document.querySelectorAll('body > section h1, body > section h2').forEach(splitWords);
-    document.querySelectorAll('body > header, body > section, body > footer').forEach(function (r) {
+    document.querySelectorAll('body > section h1, body > section h2, main > section h1, main > section h2').forEach(splitWords);
+    document.querySelectorAll('body > header, body > section, main > section, body > footer').forEach(function (r) {
       (function walk(el) {
         for (var c = el.firstElementChild; c; c = c.nextElementSibling) {
           if (c.matches(SKIP)) continue;
@@ -608,7 +608,7 @@
     if (!el) return null;
     if (el.closest('.ars-ui')) return 'ui';
     if (el.closest('body > header')) return 'hdr';
-    return el.closest('body > section, body > footer') ? el : null;
+    return el.closest('body > section, main > section, body > footer') ? el : null;
   }
   function breakable(w) {
     if (w.d === 0) { var s = onSite(w.c, w.r); return !!s && typeof s !== 'string'; }

@@ -11,3 +11,4 @@
 .cat:hover img{transform:translate(-8px,-8px) rotate(-3deg)}
 @media (max-width:1024px){.cats__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.cat{height:250px;padding:18px 16px}.cat__t{font-size:22px}.cats__grid{gap:12px}}
+@media (max-width:359px){.cats__grid{grid-template-columns:1fr}.cat{height:200px}.cat img{width:60%}}
