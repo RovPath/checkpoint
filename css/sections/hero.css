@@ -15,3 +15,4 @@
 @media (max-width:900px){.hero__in{grid-template-columns:1fr}.hero__shelf{height:300px;max-width:520px;width:100%;margin:0 auto}.hero__dots{inset:45% 0 0 0}.hero{min-height:0}}
 
 @media (max-width:640px){.hero__shelf{height:230px}}
+.hero__acts .hero__bomb{width:36px;height:36px;margin:-6px 0;image-rendering:pixelated}

@@ -24,3 +24,4 @@ p{margin:0}
 .sec__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
 .sec__head p{max-width:420px;color:var(--ink-mute)}
 .dots{background-image:radial-gradient(currentColor 1.4px,transparent 1.6px);background-size:9px 9px}
+body>section,body>footer{position:relative}

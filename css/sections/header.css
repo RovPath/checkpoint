@@ -12,7 +12,7 @@
 .hdr__search input:focus{outline:3px solid var(--gold);outline-offset:0}
 .hdr__chest{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px 0 6px;border:0;background:var(--game);color:var(--game-cream);
   font:400 16px/1 var(--px);cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
-.hdr__chest img{width:32px;height:32px;transition:transform var(--fast) var(--ease)}
+.hdr__chest img{width:36px;height:36px;image-rendering:pixelated;transition:transform var(--fast) var(--ease)}
 .hdr__chest:hover img{transform:translateY(-3px) rotate(-6deg)}
 .hdr__chest:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hdr__cart{position:relative;display:flex;flex:none;padding:6px;text-decoration:none}
